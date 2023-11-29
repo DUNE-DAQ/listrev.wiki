@@ -66,7 +66,7 @@ Reference links:
    dbt-workarea-env
 
    ```
-1. OKS and `drunc` still need a configuration "boot.json" file to instantiate applications. Create a configuration directory (e.g. `listrev_test`) and create a boot.json:
+1. We still need a configuration "boot.json" file to instantiate applications. Create a configuration directory (e.g. `listrev_test`) and create a boot.json:
    ```JSON
    {
     "apps": {
