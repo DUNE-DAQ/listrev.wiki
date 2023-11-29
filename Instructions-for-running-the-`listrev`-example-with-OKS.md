@@ -47,7 +47,7 @@ Reference links:
             echo "*** Current working directory is not \"sourcecode\", skipping repo clones"
         else
             # finally, do the repo clone(s)
-            git clone https://github.com/DUNE-DAQ/daq-cmake.git -b develop
+            git clone https://github.com/DUNE-DAQ/daq-cmake.git -b feature/OKS
             git clone https://github.com/DUNE-DAQ/listrev.git -b feature/OKS
             git clone https://github.com/DUNE-DAQ/appfwk.git -b feature/OKS
             git clone https://github.com/DUNE-DAQ/coredal.git -b feature/OKS
