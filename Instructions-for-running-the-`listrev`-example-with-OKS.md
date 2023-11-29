@@ -168,9 +168,10 @@ Reference links:
    * This configuration starts one app containing a generator, reverser, and validator, and two additional apps containing just generators
    * The OKS "database" file is in `sourcecode/listrev/config` and contains the rest of the configuration information.
 
-1. `nanorc --partition-number <num> <config name> <partition name> boot conf start_run <run number> wait 60 stop_run scrap terminate`
-   * e.g. `nanorc --partition-number 2 listrev_test ${USER}-test boot conf start_run 111 wait 60 stop_run scrap terminate`
-   * or, you can simply invoke `nanorc --partition-number 2 my_test_config ${USER}-test` by itself and input the commands individually
+1. `nanorc --partition-number <num> <config name> lr-session boot conf start_run <run number> wait 60 stop_run scrap terminate`
+   * e.g. `nanorc --partition-number 2 listrev_test lr-session boot conf start_run 111 wait 60 stop_run scrap terminate`
+   * or, you can simply invoke `nanorc --partition-number 2 listrev_test lr-session` by itself and input the commands individually
+   * Note that the session name "lr-session" refers to the OKS configuration database https://github.com/DUNE-DAQ/listrev/blob/feature/OKS/config/lrSession.data.xml
 
 1. When you return to working with the software area after logging out, the steps that you'll need to redo are the following:
    * `cd <work_dir>`
