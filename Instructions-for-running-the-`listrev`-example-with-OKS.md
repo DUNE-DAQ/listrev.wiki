@@ -160,7 +160,7 @@ Reference links:
             }
         }
     }
-}
+   }
    ```
 
    A few notes on the sample file shown above:  
