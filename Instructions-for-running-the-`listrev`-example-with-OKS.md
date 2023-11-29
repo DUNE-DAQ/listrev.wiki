@@ -165,7 +165,7 @@ Reference links:
 
    A few notes on the sample file shown above:  
    * Since this is a pre-generated boot.json, it defaults to starting the Connectivity Service on port 15000.  
-   * This configuration starts one app containing a generator, reverser, and validator, and two additional apps containing just generators
+   * This configuration starts one app containing a generator, two reversers, and a validator, and two additional apps containing just generators
    * The OKS "database" file is in `sourcecode/listrev/config` and contains the rest of the configuration information.
 
 1. `nanorc --partition-number <num> <config name> lr-session boot conf start_run <run number> wait 60 stop_run scrap terminate`
@@ -180,6 +180,13 @@ Reference links:
    * `dbt-build`  # if needed
    * `dbt-workarea-env`  # if needed
 
+### Evaluating the `listrev` Run
+   * `grep Exiting log_*` Will show the reported statistics. 
+   * The example is targeted at 100 Hz, so the expected number of messages seen by ReversedListValidator should be at least 100 times the run duration. There should be three lists in each message (from the three generators), so it should report 300 times the run duration for the number of lists.
+   * Messages are round-robined to the two reversers, so each should see 50*run_duration messages and 150*run_duration lists. They should have approximately equal values for the reported counters.
+   * Generators should generate 100*run_duration lists and send all (or almost all) of them.
+
+
 ### Useful DBT and Spack commands for software areas
 
 * `dbt-release-info`  # prints out the release type and name, and the base release name (version)
@@ -190,35 +197,6 @@ Reference links:
 * `spack info dunedaq`  # prints out the packages that are included in the `dunedaq` (common) bundle for the current software area
 
 Also see [here](https://dune-daq-sw.readthedocs.io/en/v4.1.1/packages/daq-buildtools/#finding-info-on-your-work-area).
-
-### Instructions for using the `HDF5LIBS_TestDumpRecord` utility
-This utility can be used to print out information from the HDF5 raw data files.  To invoke it use
-* `HDF5LIBS_TestDumpRecord <filename>`
-
-### Getting an overview of the HDF5 file structure
-```bash
-h5dump-shared -H <filename>
-```
-
-### Dumping the binary content of a certain block from HDF5 file
-
-This is another use of the `h5dump-shared` utility. This case uses the following command-line arguments:
-
-* the HDF5 path of the block we want to dump (-d <path>)
-* the output binary file name (-o <output_file>)
-* the HDF5 file to be dumped
-
-An example is:
-
-```
-h5dump-shared -d /TriggerRecord00001.0000/RawData/Detector_Readout_0x00000000_WIB -bLE -o dataset1.bin swtest_run002252_0000_dataflow0_datawriter_0_20221102T192809.hdf5
-```
-
-Once you have the binary file, you can examine it with tools like Linux `od` (octal dump), for example
-
-```
-od -x dataset1.bin
-```
 
 ### Monitoring the system
 
