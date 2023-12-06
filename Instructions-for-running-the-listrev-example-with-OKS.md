@@ -29,7 +29,7 @@ Reference links:
       cd <directory_above_where_you_want_the_new_software_area>
       source /cvmfs/dunedaq.opensciencegrid.org/setup_dunedaq.sh
       setup_dbt latest
-      dbt-create -c -n NAFD23-11-29 <work_dir>  # NFD23-11-29 for SL7/CS8
+      dbt-create -c -n NAFD23-12-05 <work_dir>  # NFD23-12-05 for SL7/CS8
       cd <work_dir>
       ```
    1. Please note that if you are following these instructions on a computer on which the DUNE-DAQ software has never been run before, there are several _system_ packages that may need to be installed on that computer.  These are mentioned in [this script](https://github.com/DUNE-DAQ/daq-docker/blob/develop/dockerfiles/c8-spack.dockerfile).  To check whether a particular one is already installed, you can use a command like `yum list libzstd` and check whether the package is listed under `Installed Packages`.
@@ -47,21 +47,16 @@ Reference links:
             echo "*** Current working directory is not \"sourcecode\", skipping repo clones"
         else
             # finally, do the repo clone(s)
-            git clone https://github.com/DUNE-DAQ/daq-cmake.git -b feature/OKS
             git clone https://github.com/DUNE-DAQ/listrev.git -b feature/OKS
             git clone https://github.com/DUNE-DAQ/appfwk.git -b feature/OKS
             git clone https://github.com/DUNE-DAQ/coredal.git -b feature/OKS
-            # Add appdal to dbt-build-order.cmake:
-            sed -i '/"coredal"/a \\t\t"appdal"' dbt-build-order.cmake
-            git clone https://github.com/DUNE-DAQ/appdal.git -b feature/OKS
             cd ..
         fi
 
         ```
 1. setup the work area, possibly install the latest _nanorc_ version, and build the software
    ```
-   export CMAKE_PREFIX_PATH=$PWD/sourcecode/daq-cmake:$CMAKE_PREFIX_PATH # Needed to pick up the latest daq-cmake
-   dbt-workarea-env
+   source env.sh
    dbt-build -j 20
    dbt-workarea-env
 
