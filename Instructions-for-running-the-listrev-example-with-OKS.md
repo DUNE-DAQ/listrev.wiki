@@ -49,7 +49,8 @@ Reference links:
             # finally, do the repo clone(s)
             git clone https://github.com/DUNE-DAQ/listrev.git -b feature/OKS
             git clone https://github.com/DUNE-DAQ/appfwk.git -b feature/OKS
-            git clone https://github.com/DUNE-DAQ/coredal.git -b feature/OKS
+            # The following 2 packages should only be necessary if you are going to update them
+            git clone https://github.com/DUNE-DAQ/coredal.git -b develop
             git clone https://github.com/DUNE-DAQ/appdal.git -b develop
             cd ..
         fi
